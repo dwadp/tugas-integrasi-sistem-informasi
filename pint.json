@@ -1,0 +1,29 @@
+{
+    "preset": "laravel",
+    "rules": {
+        "array_indentation": true,
+        "binary_operator_spaces": {
+            "default": "single_space",
+            "operators": {
+                "=>": "align_single_space_minimal"
+            }
+        },
+        "fully_qualified_strict_types": true,
+        "global_namespace_import": {
+            "import_classes": true,
+            "import_constants": false,
+            "import_functions": false
+        },
+        "method_chaining_indentation": true,
+        "ordered_imports": {
+            "sort_algorithm": "alpha"
+        },
+        "trailing_comma_in_multiline": {
+            "elements": ["arguments", "arrays", "match", "parameters"]
+        }
+    },
+    "exclude": [
+        "bootstrap/cache",
+        "storage"
+    ]
+}

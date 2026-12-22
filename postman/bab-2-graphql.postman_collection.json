@@ -1,0 +1,359 @@
+{
+  "info": {
+    "name": "Bab 2 - GraphQL",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Pengujian GraphQL mahasiswa: query, filter, mutation, dan validation error. Reset database sebelum memulai: php artisan migrate:fresh --seed."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "3. Query seluruh field + pagination",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/graphql",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query DaftarMahasiswa {\n  mahasiswas(first: 5, page: 1) {\n    data { id nim nama angkatan jurusan }\n    paginatorInfo { currentPage lastPage total }\n  }\n}",
+            "variables": "{}"
+          }
+        }
+      }
+    },
+    {
+      "name": "4. Query nim & nama saja",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/graphql",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query DaftarNamaMahasiswa {\n  mahasiswas(first: 5) {\n    data { nim nama }\n  }\n}",
+            "variables": "{}"
+          }
+        }
+      }
+    },
+    {
+      "name": "5a. Filter angkatan 2023",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/graphql",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query MahasiswaAngkatan2023 {\n  mahasiswas(angkatan: 2023, first: 10) {\n    data { nim nama angkatan jurusan }\n    paginatorInfo { total }\n  }\n}",
+            "variables": "{}"
+          }
+        }
+      }
+    },
+    {
+      "name": "5b. Filter jurusan",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/graphql",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query MahasiswaTeknologiInformasi {\n  mahasiswas(jurusan: \"Teknologi Informasi\", first: 10) {\n    data { nim nama angkatan }\n  }\n}",
+            "variables": "{}"
+          }
+        }
+      }
+    },
+    {
+      "name": "6. Detail dengan variable",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/graphql",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query DetailMahasiswa($id: ID!) {\n  mahasiswa(id: $id) { id nim nama angkatan jurusan }\n}",
+            "variables": "{\n  \"id\": 1\n}"
+          }
+        }
+      }
+    },
+    {
+      "name": "7. Mutation createMahasiswa",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/graphql",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "mutation TambahMahasiswa($input: CreateMahasiswaInput!) {\n  createMahasiswa(input: $input) { id nim nama angkatan jurusan }\n}",
+            "variables": "{\n  \"input\": {\n    \"nim\": \"230002\",\n    \"nama\": \"Made Pratama\",\n    \"angkatan\": 2023,\n    \"jurusan\": \"Teknologi Informasi\"\n  }\n}"
+          }
+        }
+      }
+    },
+    {
+      "name": "8a. Mutation updateMahasiswa",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/graphql",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "mutation UbahMahasiswa($input: UpdateMahasiswaInput!) {\n  updateMahasiswa(input: $input) { id nim nama jurusan }\n}",
+            "variables": "{\n  \"input\": {\n    \"id\": 2,\n    \"nama\": \"Made Pratama Wijaya\",\n    \"jurusan\": \"Teknologi Informasi\"\n  }\n}"
+          }
+        }
+      }
+    },
+    {
+      "name": "9a. Validation: NIM ganda",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"errors\",()=>pm.expect(pm.response.json().errors).to.be.an(\"array\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/graphql",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "mutation TambahMahasiswa($input: CreateMahasiswaInput!) {\n  createMahasiswa(input: $input) { id nim nama angkatan jurusan }\n}",
+            "variables": "{\n  \"input\": {\n    \"nim\": \"230001\",\n    \"nama\": \"Dup\",\n    \"angkatan\": 2023,\n    \"jurusan\": \"TI\"\n  }\n}"
+          }
+        }
+      }
+    },
+    {
+      "name": "9b. Validation: nama > 100 karakter",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"errors\",()=>pm.expect(pm.response.json().errors).to.be.an(\"array\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/graphql",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "mutation TambahMahasiswa($input: CreateMahasiswaInput!) {\n  createMahasiswa(input: $input) { id nim nama angkatan jurusan }\n}",
+            "variables": "{\n  \"input\": {\n    \"nim\": \"230099\",\n    \"nama\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\n    \"angkatan\": 2023,\n    \"jurusan\": \"TI\"\n  }\n}"
+          }
+        }
+      }
+    },
+    {
+      "name": "9c. Validation: angkatan 1999",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",()=>pm.response.to.have.status(200));",
+              "pm.test(\"errors\",()=>pm.expect(pm.response.json().errors).to.be.an(\"array\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/graphql",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "mutation TambahMahasiswa($input: CreateMahasiswaInput!) {\n  createMahasiswa(input: $input) { id nim nama angkatan jurusan }\n}",
+            "variables": "{\n  \"input\": {\n    \"nim\": \"230098\",\n    \"nama\": \"Lama\",\n    \"angkatan\": 1999,\n    \"jurusan\": \"TI\"\n  }\n}"
+          }
+        }
+      }
+    },
+    {
+      "name": "8b. Mutation deleteMahasiswa",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\",()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/graphql",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "mutation HapusMahasiswa($id: ID!) {\n  deleteMahasiswa(id: $id) { id nim nama }\n}",
+            "variables": "{\n  \"id\": 2\n}"
+          }
+        }
+      }
+    }
+  ]
+}
